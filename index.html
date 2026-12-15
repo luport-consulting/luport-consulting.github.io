@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=' js';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luport</title>
+<meta name="description" content="Luport — Games, AI and Studio.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cosmos"></div>
+<div class="nebula"></div>
+<div class="glow"></div>
+<canvas id="synapse"></canvas>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/" aria-label="Home">
+        <span class="dot"></span> Luport
+      </a>
+      <div class="right">
+        <div class="langtoggle" role="group" aria-label="Language">
+          <button id="btn-de" aria-pressed="true" onclick="setLang('de')">DE</button>
+          <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="indexview" id="indexview">
+      <div class="lede reveal">
+        <h1>
+          <span data-lang="de">Entwickeln · Spielen · <span class="accent">Erkunden</span></span>
+          <span data-lang="en">Build · Play · <span class="accent">Explore</span></span>
+        </h1>
+        <p data-lang="de">Wähle einen Bereich.</p>
+        <p data-lang="en">Choose an area.</p>
+      </div>
+
+      <div class="cards" id="cards">
+      <a class="card reveal" href="https://games.luport.de/" style="--ac:#29adff;--ac2:#83e8ff;--ac-soft:rgba(41,173,255,.12);--ac-line:rgba(41,173,255,.4);--ac-glow:rgba(41,173,255,.55)">
+        <div class="cardtags"><span>games.luport.de</span></div>
+        <div class="thumb">
+          <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Games" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="gamesbg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#0a1420"/><stop offset="55%" stop-color="#060a14"/><stop offset="100%" stop-color="#04060a"/></radialGradient>
+              <radialGradient id="gamesbloom" cx="50%" cy="72%" r="60%"><stop offset="0%" stop-color="#29adff" stop-opacity=".24"/><stop offset="60%" stop-color="#29adff" stop-opacity=".05"/><stop offset="100%" stop-color="#29adff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gamesfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#83e8ff"/><stop offset="100%" stop-color="#29adff"/></linearGradient>
+              <filter id="gamesglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <pattern id="gamesgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#29adff" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="480" height="270" fill="url(#gamesbg)"/>
+            <rect width="480" height="270" fill="url(#gamesgrid)"/>
+            <rect width="480" height="270" fill="url(#gamesbloom)"/>
+            <rect x="70" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="118" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="166" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="262" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="310" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="358" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="406" y="66" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.85"/><rect x="70" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="118" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="214" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="262" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="310" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="358" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="406" y="86" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.6699999999999999"/><rect x="70" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="166" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="214" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="262" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="310" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="358" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><rect x="406" y="106" width="42" height="14" rx="2" fill="url(#gamesfill)" fill-opacity="0.49"/><circle cx="250" cy="186" r="6" fill="#83e8ff" filter="url(#gamesglow)"/><path d="M250 180L232 140" stroke="#83e8ff" stroke-opacity=".3" stroke-dasharray="3 4"/><rect x="204" y="224" width="76" height="9" rx="4" fill="#29adff" filter="url(#gamesglow)"/>
+            <text x="18" y="28" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="3.5" fill="#83e8ff" fill-opacity=".85">GAMES</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Games</h3>
+          <p data-lang="de">Spiele von Luport Games.</p>
+          <p data-lang="en">Games by Luport Games.</p>
+          <span class="cta"><span data-lang="de">Öffnen</span><span data-lang="en">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal" href="https://ai.luport.de/" style="--ac:#39ff9e;--ac2:#16e0ff;--ac-soft:rgba(57,255,158,.12);--ac-line:rgba(57,255,158,.4);--ac-glow:rgba(57,255,158,.55)">
+        <div class="cardtags"><span>ai.luport.de</span></div>
+        <div class="thumb">
+          <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="AI" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="aibg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#0a1420"/><stop offset="55%" stop-color="#060a14"/><stop offset="100%" stop-color="#04060a"/></radialGradient>
+              <radialGradient id="aibloom" cx="50%" cy="72%" r="60%"><stop offset="0%" stop-color="#39ff9e" stop-opacity=".24"/><stop offset="60%" stop-color="#39ff9e" stop-opacity=".05"/><stop offset="100%" stop-color="#39ff9e" stop-opacity="0"/></radialGradient>
+              <linearGradient id="aifill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16e0ff"/><stop offset="100%" stop-color="#39ff9e"/></linearGradient>
+              <filter id="aiglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <pattern id="aigrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#39ff9e" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="480" height="270" fill="url(#aibg)"/>
+            <rect width="480" height="270" fill="url(#aigrid)"/>
+            <rect width="480" height="270" fill="url(#aibloom)"/>
+            <line x1="90" y1="170" x2="170" y2="90" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="90" y1="170" x2="180" y2="200" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="170" y1="90" x2="260" y2="140" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="180" y1="200" x2="260" y2="140" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="260" y1="140" x2="330" y2="80" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="260" y1="140" x2="350" y2="200" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="330" y1="80" x2="410" y2="140" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="350" y1="200" x2="410" y2="140" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><line x1="170" y1="90" x2="330" y2="80" stroke="#39ff9e" stroke-opacity=".5" stroke-width="1.4"/><circle cx="90" cy="170" r="5" fill="#39ff9e" filter="url(#aiglow)"/><circle cx="170" cy="90" r="5" fill="#39ff9e" filter="url(#aiglow)"/><circle cx="180" cy="200" r="5" fill="#39ff9e" filter="url(#aiglow)"/><circle cx="260" cy="140" r="7" fill="#16e0ff" filter="url(#aiglow)"/><circle cx="330" cy="80" r="5" fill="#39ff9e" filter="url(#aiglow)"/><circle cx="350" cy="200" r="5" fill="#39ff9e" filter="url(#aiglow)"/><circle cx="410" cy="140" r="5" fill="#39ff9e" filter="url(#aiglow)"/>
+            <text x="18" y="28" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="3.5" fill="#16e0ff" fill-opacity=".85">AI</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>AI</h3>
+          <p data-lang="de">KI-Werkzeuge und Experimente.</p>
+          <p data-lang="en">AI tools and experiments.</p>
+          <span class="cta"><span data-lang="de">Öffnen</span><span data-lang="en">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal" href="https://studio.luport.de/" style="--ac:#ff9e3d;--ac2:#ffd24d;--ac-soft:rgba(255,158,61,.12);--ac-line:rgba(255,158,61,.4);--ac-glow:rgba(255,158,61,.55)">
+        <div class="cardtags"><span>studio.luport.de</span></div>
+        <div class="thumb">
+          <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Studio" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="studiobg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#0a1420"/><stop offset="55%" stop-color="#060a14"/><stop offset="100%" stop-color="#04060a"/></radialGradient>
+              <radialGradient id="studiobloom" cx="50%" cy="72%" r="60%"><stop offset="0%" stop-color="#ff9e3d" stop-opacity=".24"/><stop offset="60%" stop-color="#ff9e3d" stop-opacity=".05"/><stop offset="100%" stop-color="#ff9e3d" stop-opacity="0"/></radialGradient>
+              <linearGradient id="studiofill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd24d"/><stop offset="100%" stop-color="#ff9e3d"/></linearGradient>
+              <filter id="studioglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <pattern id="studiogrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#ff9e3d" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="480" height="270" fill="url(#studiobg)"/>
+            <rect width="480" height="270" fill="url(#studiogrid)"/>
+            <rect width="480" height="270" fill="url(#studiobloom)"/>
+            <rect x="120" y="70" width="240" height="135" rx="6" fill="none" stroke="#ff9e3d" stroke-opacity=".6" stroke-width="2"/><rect x="128" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="128" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="156" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="156" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="184" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="184" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="212" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="212" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="240" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="240" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="268" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="268" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="296" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="296" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="324" y="76" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><rect x="324" y="192" width="12" height="7" rx="1.5" fill="#ff9e3d" fill-opacity=".5"/><path d="M222 108L222 168L268 138Z" fill="url(#studiofill)" filter="url(#studioglow)"/><rect x="120" y="226" width="240" height="4" rx="2" fill="#ff9e3d" fill-opacity=".25"/><rect x="120" y="226" width="96" height="4" rx="2" fill="#ffd24d"/>
+            <text x="18" y="28" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="3.5" fill="#ffd24d" fill-opacity=".85">STUDIO</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Studio</h3>
+          <p data-lang="de">Filme und Bewegtbild.</p>
+          <p data-lang="en">Film and moving image.</p>
+          <span class="cta"><span data-lang="de">Öffnen</span><span data-lang="en">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg></span>
+        </div>
+      </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© Luport · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html" data-lang="de">Datenschutz</a><a href="datenschutz.html" data-lang="en">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
