@@ -1,7 +1,7 @@
 # luport.de
 
-Startseite von Luport (Verteiler zu Games, AI und Studio), statisch, ohne externe Requests. Dazu zentral Impressum und Datenschutzerklärung für alle Luport-Seiten.
-Landing page of Luport (hub linking to Games, AI and Studio), static, no external requests, plus the central legal notice and privacy policy for all Luport sites.
+Startseite von Luport (Verteiler zu Games, AI, Studio und Consulting), statisch, ohne externe Requests. Dazu zentral Impressum und Datenschutzerklärung für alle Luport-Seiten.
+Landing page of Luport (hub linking to Games, AI, Studio and Consulting), static, no external requests, plus the central legal notice and privacy policy for all Luport sites.
 
 Adresse / URL: https://luport.de/
 

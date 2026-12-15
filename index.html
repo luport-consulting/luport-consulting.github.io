@@ -5,8 +5,14 @@
 <script>document.documentElement.className+=' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luport</title>
-<meta name="description" content="Luport — Games, AI and Studio.">
+<meta name="description" content="Luport — Games, AI, Studio and Consulting.">
 <link rel="stylesheet" href="css/style.css">
+<style>
+/* four areas: 2x2 on tablets, 4 in a row on wide screens, 1 column on phones */
+.cards{grid-template-columns:repeat(2,1fr)}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="cosmos"></div>
@@ -116,6 +122,35 @@
           <h3>Studio</h3>
           <p data-lang="de">Filme und Bewegtbild.</p>
           <p data-lang="en">Film and moving image.</p>
+          <span class="cta"><span data-lang="de">Öffnen</span><span data-lang="en">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal" href="https://consulting.luport.de/" style="--ac:#a78bfa;--ac2:#c4b5fd;--ac-soft:rgba(167,139,250,.12);--ac-line:rgba(167,139,250,.4);--ac-glow:rgba(167,139,250,.55)">
+        <div class="cardtags"><span>consulting.luport.de</span></div>
+        <div class="thumb">
+          <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Consulting" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="consbg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#0a1420"/><stop offset="55%" stop-color="#060a14"/><stop offset="100%" stop-color="#04060a"/></radialGradient>
+              <radialGradient id="consbloom" cx="50%" cy="72%" r="60%"><stop offset="0%" stop-color="#a78bfa" stop-opacity=".24"/><stop offset="60%" stop-color="#a78bfa" stop-opacity=".05"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+              <linearGradient id="consfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
+              <filter id="consglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <pattern id="consgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#a78bfa" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="480" height="270" fill="url(#consbg)"/>
+            <rect width="480" height="270" fill="url(#consgrid)"/>
+            <rect width="480" height="270" fill="url(#consbloom)"/>
+            <g fill="none" stroke="#a78bfa" stroke-opacity=".6" stroke-width="2"><rect x="110" y="70" width="260" height="130" rx="8"/><path d="M110 98H370"/></g>
+            <circle cx="126" cy="84" r="4" fill="#c4b5fd" fill-opacity=".7"/><circle cx="142" cy="84" r="4" fill="#c4b5fd" fill-opacity=".45"/><circle cx="158" cy="84" r="4" fill="#c4b5fd" fill-opacity=".3"/>
+            <path d="M160 140L138 152L160 164M320 140L342 152L320 164" fill="none" stroke="url(#consfill)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#consglow)"/>
+            <path d="M262 126L218 178" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" filter="url(#consglow)"/>
+            <rect x="110" y="224" width="260" height="4" rx="2" fill="#a78bfa" fill-opacity=".25"/><rect x="110" y="224" width="150" height="4" rx="2" fill="#c4b5fd"/>
+            <text x="18" y="28" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="3.5" fill="#c4b5fd" fill-opacity=".85">CONSULTING</text>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Consulting</h3>
+          <p data-lang="de">Software, Werkzeuge und Lösungen.</p>
+          <p data-lang="en">Software, tools and solutions.</p>
           <span class="cta"><span data-lang="de">Öffnen</span><span data-lang="en">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5V3Z"/></svg></span>
         </div>
       </a>
