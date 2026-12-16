@@ -8,10 +8,8 @@
 <meta name="description" content="Luport — Games, AI, Studio and Consulting.">
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* four areas: 2x2 on tablets, 4 in a row on wide screens, 1 column on phones */
-.cards{grid-template-columns:repeat(2,1fr)}
-@media (min-width:1000px){.cards{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:620px){.cards{grid-template-columns:1fr}}
+/* four areas at the same card size as on the subdomains (three-column width), as a centred 2x2 grid */
+@media (min-width:988px){.cards{grid-template-columns:repeat(2,calc((100% - 36px) / 3));justify-content:center}}
 </style>
 </head>
 <body>
@@ -51,7 +49,7 @@
 
       <div class="cards" id="cards">
       <a class="card reveal" href="https://games.luport.de/" style="--ac:#29adff;--ac2:#83e8ff;--ac-soft:rgba(41,173,255,.12);--ac-line:rgba(41,173,255,.4);--ac-glow:rgba(41,173,255,.55)">
-        <div class="cardtags"><span>games.luport.de</span></div>
+        <div class="cardtags"><span>Games</span></div>
         <div class="thumb">
           <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Games" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -76,7 +74,7 @@
         </div>
       </a>
       <a class="card reveal" href="https://ai.luport.de/" style="--ac:#39ff9e;--ac2:#16e0ff;--ac-soft:rgba(57,255,158,.12);--ac-line:rgba(57,255,158,.4);--ac-glow:rgba(57,255,158,.55)">
-        <div class="cardtags"><span>ai.luport.de</span></div>
+        <div class="cardtags"><span>AI</span></div>
         <div class="thumb">
           <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="AI" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -101,7 +99,7 @@
         </div>
       </a>
       <a class="card reveal" href="https://studio.luport.de/" style="--ac:#ff9e3d;--ac2:#ffd24d;--ac-soft:rgba(255,158,61,.12);--ac-line:rgba(255,158,61,.4);--ac-glow:rgba(255,158,61,.55)">
-        <div class="cardtags"><span>studio.luport.de</span></div>
+        <div class="cardtags"><span>Studio</span></div>
         <div class="thumb">
           <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Studio" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -126,7 +124,7 @@
         </div>
       </a>
       <a class="card reveal" href="https://consulting.luport.de/" style="--ac:#a78bfa;--ac2:#c4b5fd;--ac-soft:rgba(167,139,250,.12);--ac-line:rgba(167,139,250,.4);--ac-glow:rgba(167,139,250,.55)">
-        <div class="cardtags"><span>consulting.luport.de</span></div>
+        <div class="cardtags"><span>Consulting</span></div>
         <div class="thumb">
           <svg viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Consulting" xmlns="http://www.w3.org/2000/svg">
             <defs>
