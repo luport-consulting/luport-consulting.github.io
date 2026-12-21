@@ -143,3 +143,5 @@ html[lang="en"] [data-lang="de"]{display:none}
 .crumbs a{color:var(--ink-dim);text-decoration:none;transition:color .25s}
 .crumbs a:hover{color:var(--neon)}
 .crumbs [aria-current]{color:var(--neon)}
+.topbar .crumbs{min-width:0}
+.topbar .right{flex-shrink:0}
