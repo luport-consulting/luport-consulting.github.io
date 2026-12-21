@@ -64,3 +64,13 @@ test('jedes data-lang-Element im Social-Media-Abschnitt hat ein Gegenstück', ()
     assert.ok(de > 0 && de === en, `${p}: DE ${de} / EN ${en}`);
   }
 });
+
+test('Rechtsseiten zeigen den Inhalt in einer Karte mit Rahmen wie die Viewer-Box (Border, Radius 16px, Hintergrund, Innenabstand)', () => {
+  for (const p of ['impressum.html', 'datenschutz.html']) {
+    const html = readFileSync(join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), p), 'utf8');
+    assert.match(html, /<div class="legal">/, `${p}: Container .legal fehlt`);
+    const rule = (html.match(/\.legal\{[^}]*\}/) || [''])[0];
+    for (const d of ['border:1px solid color-mix(in srgb,var(--neon) 75%,transparent)', 'border-radius:16px', 'background:#020306', 'padding:'])
+      assert.ok(rule.includes(d), `${p}: ${d} fehlt`);
+  }
+});
