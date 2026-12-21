@@ -129,24 +129,51 @@ test('jedes data-lang-Element im Social-Media-Abschnitt hat ein Gegenstück', ()
   }
 });
 
-test('Rechtsseiten zeigen den Inhalt in einer Karte mit Rahmen wie die Viewer-Box (Border, Radius 16px, Hintergrund, Innenabstand)', () => {
+const CSS = () => read('css/legal.css');
+const rule = (css, sel) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{[^}]*\\}')) || [''])[0];
+
+test('Rechtsseiten nutzen ein gemeinsames Stylesheet css/legal.css nach detail-base.css', () => {
   for (const p of ['impressum.html', 'privacy.html']) {
-    const html = readFileSync(join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), p), 'utf8');
-    assert.match(html, /<div class="legal">/, `${p}: Container .legal fehlt`);
-    const rule = (html.match(/\.legal\{[^}]*\}/) || [''])[0];
-    for (const d of ['border:1px solid color-mix(in srgb,var(--neon) 75%,transparent)', 'border-radius:16px', 'background:#020306', 'padding:'])
-      assert.ok(rule.includes(d), `${p}: ${d} fehlt`);
+    const h = read(p);
+    assert.ok(h.indexOf('href="css/detail-base.css"') < h.indexOf('href="css/legal.css"') && h.includes('href="css/legal.css"'), p);
+    assert.doesNotMatch(h, /\.legal\{/, `${p}: keine eigenen .legal-Regeln mehr im Dokument`);
   }
 });
 
-test('Abschnitte in der Rechtskarte ohne Abstand und Trennlinie der Detailseiten', () => {
-  for (const p of ['impressum.html', 'privacy.html']) assert.match(read(p), /\.legal section\{padding:0;border:0\}/);
+test('Rechtskarte so breit wie die Viewer-Box der Hüllen, Textspalte so breit wie die Detailseiten (Nutzer, 21.12.2026)', () => {
+  const css = CSS();
+  assert.match(rule(css, ':root'), /--maxw:1280px/, 'Hülle: .wrap max 1280px');
+  const r = rule(css, '.legal');
+  for (const d of ['border:1px solid color-mix(in srgb,var(--neon) 75%,transparent)', 'border-radius:16px', 'background:#020306', 'max-width:none',
+    'padding-inline:max(20px,calc((100% - 1048px) / 2))'])
+    assert.ok(r.includes(d), `.legal: ${d} fehlt`);
+  // 1048px = Inhaltsbreite der Detailseiten (detail-base.css: --maxw 1100px minus 2 x 26px)
+  const base = read('css/detail-base.css');
+  assert.match(base, /--maxw:1100px/);
+  assert.match(base, /\.wrap\{max-width:var\(--maxw\);margin:0 auto;padding:0 26px\}/);
+});
+
+test('Kopf wie bei den Detailseiten: Topbar mit Marke und Sprachumschalter, Eyebrow, h1.hero', () => {
+  for (const p of ['impressum.html', 'privacy.html']) {
+    const h = read(p);
+    for (const m of ['<header>', '<div class="topbar">', '<a class="brand" href="/"><span class="dot"></span> Luport</a>', '<div class="langtoggle"',
+      'id="btn-de"', 'id="btn-en"', '<p class="eyebrow" data-lang="de">', '<h1 class="hero" data-lang="de">', '<h1 class="hero" data-lang="en">'])
+      assert.ok(h.includes(m), `${p}: ${m} fehlt`);
+    assert.ok(!h.includes('class="langsw"'), `${p}: alter Umschalter`);
+  }
+});
+
+test('Typografie der Detailseiten: Zwischenüberschriften wie h3 (19px), Absätze 16px Abstand', () => {
+  const css = CSS();
+  assert.match(rule(css, '.legal h2'), /font-size:19px/);
+  assert.match(rule(css, '.legal h2'), /color:#dfe6ec/);
+  assert.match(rule(css, '.legal .body p'), /margin:0 0 16px/);
+  assert.match(css, /\.legal section\{padding:0;border:0\}/, 'Abschnitte ohne Abstand und Trennlinie der Detailseiten');
 });
 
 test('lange Überschrift bricht auf dem Handy nicht mitten im Wort (kleinere h1, Silbentrennung)', () => {
-  for (const p of ['impressum.html', 'privacy.html']) {
-    const h = read(p);
-    assert.match(h, /\.legal h1\{[^}]*hyphens:auto[^}]*overflow-wrap:normal/, p);
-    assert.match(h, /\.legal h1\{font-size:1\.35rem\}\}\n<\/style>/, p);
-  }
+  const css = CSS();
+  assert.match(rule(css, '.legal h1.hero'), /white-space:normal[^}]*hyphens:auto[^}]*overflow-wrap:normal/);
+  assert.match(css, /@media \(max-width:600px\)\{[^\n]*\.legal h1\.hero\{font-size:1\.35rem\}/);
+  assert.ok(css.lastIndexOf('@media (max-width:600px)') > css.indexOf('.legal h1.hero{'), 'Media-Regel nach der h1-Regel');
 });

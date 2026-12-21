@@ -6,27 +6,7 @@
 <title>Impressum — Luport</title>
 <meta name="description" content="Impressum von Luport.">
 <link rel="stylesheet" href="css/detail-base.css">
-<style>
-:root{
-  --neon:#7db8ff;
-  --neon-2:#bcdcff;
-  --neon-soft:rgba(125,184,255,.12);
-}
-main{padding:44px 0 60px}
-.legal{max-width:800px;margin:0 auto;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--neon) 75%,transparent);border-radius:16px;background:#020306;padding:34px 40px 30px;overflow-wrap:anywhere;box-shadow:0 0 50px -22px var(--neon),0 24px 80px -46px var(--neon)}
-.legal h1{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(1.6rem,1rem + 2.4vw,2.4rem);margin:0 0 30px;color:#eef2f4;hyphens:auto;overflow-wrap:normal}
-.legal h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--neon);margin:30px 0 8px}
-.legal p{margin:0 0 10px;color:var(--ink)}
-.legal .langsw{display:flex;gap:8px;margin:0 0 18px}
-.legal .langsw button{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:none;color:var(--ink-dim);border:1px solid var(--line-strong);border-radius:6px;padding:3px 10px;cursor:pointer}
-.legal .langsw button[aria-pressed="true"]{color:var(--neon);border-color:var(--neon)}
-.legal a{color:var(--neon-2)}
-.legal .nav{margin-top:34px;font-size:13px}
-.legal section{padding:0;border:0}
-.legal ul.channels{margin:0 0 10px;padding-left:20px;color:var(--ink)}
-.legal ul.channels li{margin:0 0 4px}
-@media (max-width:600px){.legal{padding:24px 18px 20px}.legal h1{font-size:1.35rem}}
-</style>
+<link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
 <canvas id="synapse"></canvas>
@@ -34,10 +14,17 @@ main{padding:44px 0 60px}
 <main>
   <div class="wrap">
     <div class="legal">
-      <p><a href="/" data-lang="de">← Zurück zu luport.de</a><a href="/" data-lang="en">← Back to luport.de</a></p>
-      <div class="langsw"><button type="button" id="btn-de" onclick="setLang('de')" aria-pressed="true">DE</button><button type="button" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button></div>
-      <h1 data-lang="de">Impressum</h1>
-      <h1 data-lang="en">Legal Notice</h1>
+      <header>
+        <div class="topbar">
+          <a class="brand" href="/"><span class="dot"></span> Luport</a>
+          <div class="right"><div class="langtoggle" role="group" aria-label="Sprache / Language"><button type="button" id="btn-de" onclick="setLang('de')" aria-pressed="true">DE</button><button type="button" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button></div></div>
+        </div>
+        <p class="eyebrow" data-lang="de">Rechtliches</p>
+        <p class="eyebrow" data-lang="en">Legal</p>
+        <h1 class="hero" data-lang="de">Impressum</h1>
+        <h1 class="hero" data-lang="en">Legal Notice</h1>
+      </header>
+      <div class="body">
       <h2 data-lang="de">Angaben gemäß § 5 DDG</h2>
       <h2 data-lang="en">Information according to § 5 DDG (German Digital Services Act)</h2>
       <p data-lang="de">Fabrizio La Verde<br>Leuschnerstraße 23<br>67063 Ludwigshafen am Rhein<br>Deutschland</p>
@@ -84,11 +71,17 @@ main{padding:44px 0 60px}
       <h2 data-lang="en">Privacy</h2>
       <p data-lang="de">Unsere Datenschutzerklärung finden Sie unter <a href="https://luport.de/privacy.html">https://luport.de/privacy.html</a></p>
       <p data-lang="en">Our privacy policy is available at <a href="https://luport.de/privacy.html">https://luport.de/privacy.html</a></p>
-      <p class="nav"><a href="privacy.html" data-lang="de">Datenschutzerklärung</a><a href="privacy.html" data-lang="en">Privacy policy</a></p>
-
+      </div>
     </div>
   </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span data-lang="de">© Luport · <a href="/">luport.de</a> · <a href="privacy.html">Datenschutz</a></span>
+    <span data-lang="en">© Luport · <a href="/">luport.de</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
 
 <script>
 /* language: stored choice (shared with the start page), else browser language */
