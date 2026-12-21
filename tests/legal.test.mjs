@@ -16,18 +16,19 @@ const section = (html, id) => {
   return m ? m[0] : '';
 };
 const MM_YT = 'https://www.youtube.com/@maxmarginexplains';
+const SC_YT = 'https://www.youtube.com/@ShelvedCases';
 
 const IMPRESSUM_DE = ['Impressum', 'Angaben gemäß § 5 DDG', 'Fabrizio La Verde', 'Leuschnerstraße 23', '67063 Ludwigshafen am Rhein', 'Deutschland',
   'Kontakt', 'E-Mail: contact@luport.de', 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV', 'Fabrizio La Verde, Anschrift wie oben',
   'Geltungsbereich', 'Dieses Impressum gilt für die Websites luport.de und ihre Subdomains (Games, KI, Studio, Beratung).',
-  'Social-Media-Kanäle', 'Dieses Impressum gilt für:', 'YouTube: https://www.youtube.com/@maxmarginexplains',
+  'Social-Media-Kanäle', 'Dieses Impressum gilt für:', 'YouTube: https://www.youtube.com/@maxmarginexplains', 'YouTube: https://www.youtube.com/@ShelvedCases',
   'Hinweis zu KI-Inhalten', 'Ein Teil unserer Inhalte, darunter Figuren, Stimmen, Bilder und Videos, wird mithilfe künstlicher Intelligenz erstellt oder bearbeitet. KI-generierte Inhalte sind auf der jeweiligen Plattform als solche gekennzeichnet. Dargestellte Figuren sind erfunden. Unsere Inhalte dienen der Information und Unterhaltung und sind keine Anlage-, Finanz- oder Rechtsberatung.',
   'Haftung für Links', 'Unsere Angebote enthalten Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.',
   'Datenschutz', 'Unsere Datenschutzerklärung finden Sie unter https://luport.de/privacy.html'];
 const IMPRESSUM_EN = ['Legal Notice', 'Information according to § 5 DDG (German Digital Services Act)', 'Leuschnerstraße 23', 'Germany',
   'Contact', 'Email: contact@luport.de', 'Responsible for content according to § 18 (2) MStV', 'Fabrizio La Verde, address as above',
   'Scope', 'This legal notice applies to the websites luport.de and its subdomains (games, AI, studio, consulting).',
-  'Social media channels', 'This legal notice applies to:', 'YouTube: https://www.youtube.com/@maxmarginexplains',
+  'Social media channels', 'This legal notice applies to:', 'YouTube: https://www.youtube.com/@maxmarginexplains', 'YouTube: https://www.youtube.com/@ShelvedCases',
   'Note on AI content', 'Some of our content, including characters, voices, images and videos, is created or edited with the help of artificial intelligence. AI-generated content is labeled as such on the respective platform. The characters shown are fictional. Our content is for information and entertainment only and is not investment, financial or legal advice.',
   'Liability for links', 'Our pages contain links to external third-party websites whose content we cannot control. The respective provider or operator is always responsible for the content of linked pages.',
   'Privacy', 'Our privacy policy is available at https://luport.de/privacy.html'];
@@ -48,6 +49,8 @@ test('Impressum: Social-Media-Abschnitt mit id, YouTube verlinkt, Instagram/Face
   const s = section(html, 'social-media');
   assert.ok(s, 'Abschnitt id="social-media" fehlt');
   assert.ok(hrefs(s).includes(MM_YT), 'YouTube-Link fehlt');
+  assert.ok(hrefs(s).includes(SC_YT), 'YouTube-Link Shelved Cases fehlt');
+  assert.ok(hrefs(s).indexOf(SC_YT) > hrefs(s).indexOf(MM_YT), 'Shelved Cases nach Max Margin');
   const t = textOf(html);
   assert.ok(!/Instagram|Facebook/.test(t), 'Instagram/Facebook darf noch nicht sichtbar sein');
   assert.ok(/Instagram/.test(html), 'Instagram/Facebook als Kommentar vorbereiten');
