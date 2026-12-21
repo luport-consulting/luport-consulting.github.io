@@ -156,7 +156,7 @@ test('Rechtskarte so breit wie die Viewer-Box der Hüllen, Textspalte so breit w
 test('Kopf wie bei den Detailseiten: Topbar mit Marke und Sprachumschalter, Eyebrow, h1.hero', () => {
   for (const p of ['impressum.html', 'privacy.html']) {
     const h = read(p);
-    for (const m of ['<header>', '<div class="topbar">', '<a class="brand" href="/"><span class="dot"></span> Luport</a>', '<div class="langtoggle"',
+    for (const m of ['<header>', '<div class="topbar">', '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a class="brand" href="https://luport.de/" target="_top"><span class="dot"></span> Luport</a></li>', '<div class="langtoggle"',
       'id="btn-de"', 'id="btn-en"', '<p class="eyebrow" data-lang="de">', '<h1 class="hero" data-lang="de">', '<h1 class="hero" data-lang="en">'])
       assert.ok(h.includes(m), `${p}: ${m} fehlt`);
     assert.ok(!h.includes('class="langsw"'), `${p}: alter Umschalter`);

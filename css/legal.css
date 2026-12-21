@@ -20,3 +20,4 @@ main{padding:24px 0 10px}
 .legal ul.channels{margin:0 0 16px}
 footer{padding:30px 0 60px}
 @media (max-width:600px){.legal{padding-block:0 28px}.legal header{padding-top:34px;margin-bottom:32px}.legal .topbar{margin-bottom:34px}.legal h1.hero{font-size:1.35rem}}
+.legal .crumbs a{border-bottom:0}
