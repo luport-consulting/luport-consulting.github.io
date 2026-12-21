@@ -178,8 +178,9 @@ test('lange Überschrift bricht auf dem Handy nicht mitten im Wort (kleinere h1,
   assert.ok(css.lastIndexOf('@media (max-width:600px)') > css.indexOf('.legal h1.hero{'), 'Media-Regel nach der h1-Regel');
 });
 
-test('Fließtext der Rechtsseiten höchstens etwa 80 Zeichen pro Zeile, Karte bleibt in Detailbreite (Nutzer, 21.12.2026)', () => {
+test('Textspalte der Rechtsseiten so breit wie bei den Detailseiten, keine schmalere Spalte (Nutzer, 21.12.2026)', () => {
   const css = CSS();
-  assert.match(css, /\.legal \.body\{max-width:80ch\}/);
+  assert.doesNotMatch(css, /\d+ch\b/, 'keine Begrenzung in Zeichen');
+  assert.doesNotMatch(rule(css, '.legal .body'), /max-width/, 'keine eigene Breite für den Text');
   assert.match(rule(css, '.legal'), /max-width:none/);
 });
