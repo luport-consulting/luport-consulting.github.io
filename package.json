@@ -1,0 +1,8 @@
+{
+  "name": "luport-de",
+  "private": true,
+  "description": "luport.de – Startseite sowie zentrales Impressum und Datenschutz",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
