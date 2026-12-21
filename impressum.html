@@ -14,8 +14,7 @@
 }
 main{padding:44px 0 60px}
 .legal{max-width:800px;margin:0 auto;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--neon) 75%,transparent);border-radius:16px;background:#020306;padding:34px 40px 30px;overflow-wrap:anywhere;box-shadow:0 0 50px -22px var(--neon),0 24px 80px -46px var(--neon)}
-@media (max-width:600px){.legal{padding:24px 18px 20px}}
-.legal h1{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(1.6rem,1rem + 2.4vw,2.4rem);margin:0 0 30px;color:#eef2f4}
+.legal h1{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(1.6rem,1rem + 2.4vw,2.4rem);margin:0 0 30px;color:#eef2f4;hyphens:auto;overflow-wrap:normal}
 .legal h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--neon);margin:30px 0 8px}
 .legal p{margin:0 0 10px;color:var(--ink)}
 .legal .langsw{display:flex;gap:8px;margin:0 0 18px}
@@ -23,6 +22,10 @@ main{padding:44px 0 60px}
 .legal .langsw button[aria-pressed="true"]{color:var(--neon);border-color:var(--neon)}
 .legal a{color:var(--neon-2)}
 .legal .nav{margin-top:34px;font-size:13px}
+.legal section{padding:0;border:0}
+.legal ul.channels{margin:0 0 10px;padding-left:20px;color:var(--ink)}
+.legal ul.channels li{margin:0 0 4px}
+@media (max-width:600px){.legal{padding:24px 18px 20px}.legal h1{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -34,38 +37,52 @@ main{padding:44px 0 60px}
       <p><a href="/" data-lang="de">← Zurück zu luport.de</a><a href="/" data-lang="en">← Back to luport.de</a></p>
       <div class="langsw"><button type="button" id="btn-de" onclick="setLang('de')" aria-pressed="true">DE</button><button type="button" id="btn-en" onclick="setLang('en')" aria-pressed="false">EN</button></div>
       <h1 data-lang="de">Impressum</h1>
-      <h1 data-lang="en">Legal notice</h1>
+      <h1 data-lang="en">Legal Notice</h1>
       <h2 data-lang="de">Angaben gemäß § 5 DDG</h2>
-      <h2 data-lang="en">Information pursuant to § 5 DDG</h2>
-      <p data-lang="de">Fabrizio La Verde<br>Leuschnerstraße 23<br>67063 Ludwigshafen am Rhein</p>
-      <p data-lang="en">Fabrizio La Verde<br>Leuschnerstrasse 23<br>67063 Ludwigshafen am Rhein, Germany</p>
-      <p data-lang="de">Angebot: Luport, Webseiten unter luport.de, games.luport.de, ai.luport.de, studio.luport.de und consulting.luport.de (einschließlich Unterseiten und Projektseiten)</p>
-      <p data-lang="en">Service: Luport, websites at luport.de, games.luport.de, ai.luport.de, studio.luport.de and consulting.luport.de (including subpages and project pages)</p>
+      <h2 data-lang="en">Information according to § 5 DDG (German Digital Services Act)</h2>
+      <p data-lang="de">Fabrizio La Verde<br>Leuschnerstraße 23<br>67063 Ludwigshafen am Rhein<br>Deutschland</p>
+      <p data-lang="en">Fabrizio La Verde<br>Leuschnerstraße 23<br>67063 Ludwigshafen am Rhein<br>Germany</p>
       <h2 data-lang="de">Kontakt</h2>
       <h2 data-lang="en">Contact</h2>
-      <p data-lang="de">E-Mail: <a href="mailto:luport.games@gmail.com">luport.games@gmail.com</a></p>
-      <p data-lang="en">Email: <a href="mailto:luport.games@gmail.com">luport.games@gmail.com</a></p>
+      <p data-lang="de">E-Mail: <a href="mailto:contact@luport.de">contact@luport.de</a></p>
+      <p data-lang="en">Email: <a href="mailto:contact@luport.de">contact@luport.de</a></p>
       <h2 data-lang="de">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <h2 data-lang="en">Responsible for content pursuant to § 18 (2) MStV</h2>
+      <h2 data-lang="en">Responsible for content according to § 18 (2) MStV</h2>
       <p data-lang="de">Fabrizio La Verde, Anschrift wie oben</p>
       <p data-lang="en">Fabrizio La Verde, address as above</p>
+      <h2 data-lang="de">Geltungsbereich</h2>
+      <h2 data-lang="en">Scope</h2>
+      <p data-lang="de">Dieses Impressum gilt für die Websites luport.de und ihre Subdomains (Games, KI, Studio, Beratung).</p>
+      <p data-lang="en">This legal notice applies to the websites luport.de and its subdomains (games, AI, studio, consulting).</p>
       <section id="social-media">
-        <h2 data-lang="de">Social-Media-Auftritte</h2>
+        <h2 data-lang="de">Social-Media-Kanäle</h2>
         <h2 data-lang="en">Social media channels</h2>
-        <p data-lang="de">Dieses Impressum gilt auch für die Social-Media-Auftritte „Max Margin“: YouTube (<a href="https://www.youtube.com/@maxmarginexplains" rel="noopener">https://www.youtube.com/@maxmarginexplains</a>)</p>
-        <p data-lang="en">This notice also covers the “Max Margin” social media channels: YouTube (<a href="https://www.youtube.com/@maxmarginexplains" rel="noopener">https://www.youtube.com/@maxmarginexplains</a>)</p>
-        <!-- Sobald die Konten existieren, in beiden Sätzen ergänzen:
-             Instagram (https://www.instagram.com/HANDLE/) und Facebook (https://www.facebook.com/SEITE) -->
-        <h2 data-lang="de">Hinweis zu KI-Inhalten</h2>
-        <h2 data-lang="en">Note on AI content</h2>
-        <p data-lang="de">„Max Margin“ ist eine erfundene, KI-animierte Figur. Stimme und Bilder der Videos werden mit KI erzeugt und sind als solche gekennzeichnet. Die Videos erklären Geschäftsmodelle und sind keine Anlage-, Finanz- oder Rechtsberatung.</p>
-        <p data-lang="en">Max Margin is a fictional, AI-animated host. Voice and visuals are AI-generated and labelled as such. The videos explain business models and are not financial, investment or legal advice.</p>
+        <p data-lang="de">Dieses Impressum gilt für:</p>
+        <p data-lang="en">This legal notice applies to:</p>
+        <ul class="channels">
+          <li data-lang="de">YouTube: <a href="https://www.youtube.com/@maxmarginexplains" rel="noopener">https://www.youtube.com/@maxmarginexplains</a></li>
+          <li data-lang="en">YouTube: <a href="https://www.youtube.com/@maxmarginexplains" rel="noopener">https://www.youtube.com/@maxmarginexplains</a></li>
+          <!-- Sobald die Konten existieren, sichtbar machen (DE und EN):
+          <li data-lang="de">Instagram: [HANDLE]</li>
+          <li data-lang="en">Instagram: [HANDLE]</li>
+          <li data-lang="de">Facebook: [SEITE]</li>
+          <li data-lang="en">Facebook: [PAGE]</li>
+          -->
+        </ul>
       </section>
-      <h2 data-lang="de">Haftungshinweis</h2>
-      <h2 data-lang="en">Liability notice</h2>
-      <p data-lang="de">Für externe Links übernehmen wir keine Haftung; verantwortlich sind deren Betreiber.</p>
-      <p data-lang="en">We assume no liability for external links; their operators are responsible for the content.</p>
-      <p class="nav"><a href="datenschutz.html" data-lang="de">Datenschutzerklärung</a><a href="datenschutz.html" data-lang="en">Privacy policy</a></p>
+      <h2 data-lang="de">Hinweis zu KI-Inhalten</h2>
+      <h2 data-lang="en">Note on AI content</h2>
+      <p data-lang="de">Ein Teil unserer Inhalte, darunter Figuren, Stimmen, Bilder und Videos, wird mithilfe künstlicher Intelligenz erstellt oder bearbeitet. KI-generierte Inhalte sind auf der jeweiligen Plattform als solche gekennzeichnet. Dargestellte Figuren sind erfunden. Unsere Inhalte dienen der Information und Unterhaltung und sind keine Anlage-, Finanz- oder Rechtsberatung.</p>
+      <p data-lang="en">Some of our content, including characters, voices, images and videos, is created or edited with the help of artificial intelligence. AI-generated content is labeled as such on the respective platform. The characters shown are fictional. Our content is for information and entertainment only and is not investment, financial or legal advice.</p>
+      <h2 data-lang="de">Haftung für Links</h2>
+      <h2 data-lang="en">Liability for links</h2>
+      <p data-lang="de">Unsere Angebote enthalten Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
+      <p data-lang="en">Our pages contain links to external third-party websites whose content we cannot control. The respective provider or operator is always responsible for the content of linked pages.</p>
+      <h2 data-lang="de">Datenschutz</h2>
+      <h2 data-lang="en">Privacy</h2>
+      <p data-lang="de">Unsere Datenschutzerklärung finden Sie unter <a href="https://luport.de/privacy.html">https://luport.de/privacy.html</a></p>
+      <p data-lang="en">Our privacy policy is available at <a href="https://luport.de/privacy.html">https://luport.de/privacy.html</a></p>
+      <p class="nav"><a href="privacy.html" data-lang="de">Datenschutzerklärung</a><a href="privacy.html" data-lang="en">Privacy policy</a></p>
 
     </div>
   </div>
